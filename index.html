@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jiajipeng</title>
+<meta name="description" content="Jiajipeng 的个人主页">
+<meta name="theme-color" content="#fbfaf6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23142660'/%3E%3Ctext x='32' y='45' font-size='38' font-family='Georgia,serif' fill='%23fbfaf6' text-anchor='middle'%3EJ%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --paper:#fbfaf6; --paper-2:#f2f0e8;
+  --ink:#142660; --ink-2:#3d4b85; --muted:#7d8698; --line:#dcd8cc;
+  --accent:#4b6fff; --accent-soft:#e7ecff;
+  --pink:#d9a3a8; --gold:#e9b95c; --sky:#efe6e2;
+  --m1:#e3e8f4; --m2:#cbd5ea; --m3:#aebcdc;
+  --hill1:#a3b9a8; --hill2:#7f9c88; --pine:#3f6152;
+  --sun1:#fbd9c4; --sun2:#f4a683;
+  --serif:Georgia,"Times New Roman","Songti SC",STSong,"Noto Serif CJK SC","Source Han Serif SC",SimSun,serif;
+  --kai:"LXGW WenKai","Kaiti SC",STKaiti,KaiTi,"AR PL UKai CN","Songti SC",serif;
+  --mono:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,"Noto Sans Mono","Courier New",monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#0c0f24; --paper-2:#13173a;
+    --ink:#e9e8f5; --ink-2:#bcc3e8; --muted:#818b98; --line:#272c57;
+    --accent:#8ea4ff; --accent-soft:#1c2252;
+    --pink:#e3b3b8; --gold:#f0c877; --sky:#2a2f5e;
+    --m1:#1a2150; --m2:#202b68; --m3:#2a3c84;
+    --hill1:#233b3d; --hill2:#1b2f33; --pine:#0f1f22;
+    --sun1:#fff1dc; --sun2:#f2b08c;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0c0f24; --paper-2:#13173a;
+  --ink:#e9e8f5; --ink-2:#bcc3e8; --muted:#818b98; --line:#272c57;
+  --accent:#8ea4ff; --accent-soft:#1c2252;
+  --pink:#e3b3b8; --gold:#f0c877; --sky:#2a2f5e;
+  --m1:#1a2150; --m2:#202b68; --m3:#2a3c84;
+  --hill1:#233b3d; --hill2:#1b2f33; --pine:#0f1f22;
+  --sun1:#fff1dc; --sun2:#f2b08c;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);line-height:1.7;-webkit-font-smoothing:antialiased;transition:background .4s,color .4s}
+a{color:inherit}
+.wrap{width:min(860px,100% - 48px);margin-inline:auto}
+
+/* 纸纹 */
+.grain{position:fixed;inset:0;z-index:50;pointer-events:none;opacity:.5;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .06 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+
+/* 顶栏 */
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:18px;padding:14px 24px;
+  background:color-mix(in srgb,var(--paper) 84%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid transparent;transition:border-color .3s}
+.top.scrolled{border-color:var(--line)}
+.brand{display:flex;align-items:center;gap:9px;font-size:15px;letter-spacing:.04em;text-decoration:none}
+.brand i{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.top nav{margin-left:auto;display:flex;gap:18px;font-family:var(--mono);font-size:12px}
+.top nav a{color:var(--muted);text-decoration:none;transition:color .2s}
+.top nav a:hover{color:var(--accent)}
+.theme{width:30px;height:30px;border:1px solid var(--line);border-radius:50%;background:none;color:var(--ink-2);font-size:13px;line-height:1;cursor:pointer;transition:border-color .2s,color .2s}
+.theme:hover{border-color:var(--accent);color:var(--accent)}
+
+/* 首屏 */
+.hero{padding:clamp(56px,12vh,120px) 0 0}
+.kicker{font-family:var(--mono);font-style:italic;font-size:13px;color:var(--muted);margin:0}
+.kicker b{font-family:var(--serif);font-style:normal;font-weight:400;color:var(--ink-2);margin-right:.7em}
+h1{font-size:clamp(52px,12vw,112px);line-height:1.02;font-weight:400;letter-spacing:-.02em;margin:.16em 0 .1em;overflow-wrap:anywhere}
+.underline{display:block;width:min(400px,72%);height:14px;margin-top:2px}
+.underline path{stroke-dasharray:420;stroke-dashoffset:420;animation:draw 1.3s .35s cubic-bezier(.6,0,.2,1) forwards}
+.tagline{font-size:clamp(18px,2.6vw,22px);margin:20px 0 0;max-width:30em}
+.tagline-en{font-family:var(--mono);font-style:italic;font-size:13.5px;color:var(--muted);margin:6px 0 0}
+.now{display:flex;gap:10px;align-items:baseline;margin-top:26px;font-size:15px}
+.now i{font-style:normal;font-size:11px;color:var(--accent)}
+.scene{display:block;width:100%;height:auto;margin-top:clamp(26px,5vh,52px)}
+
+/* 小节 */
+section{padding:clamp(56px,9vh,96px) 0 0}
+.label{display:flex;align-items:center;gap:14px;margin-bottom:24px}
+.label h2{font-size:24px;font-weight:400;letter-spacing:.14em;margin:0;white-space:nowrap}
+.label .en{font-family:var(--mono);font-style:italic;font-size:13px;color:var(--muted);white-space:nowrap}
+.label .wave{flex:1;height:10px;min-width:30px}
+.blossom{width:34px;height:34px;flex:none}
+.hint{font-family:var(--mono);font-size:12px;color:var(--muted);margin:-8px 0 18px}
+
+/* 作品 */
+.work{display:block;color:inherit;text-decoration:none;padding:18px 0;border-bottom:1px solid var(--line)}
+.work:first-of-type{border-top:1px solid var(--line)}
+.row{display:flex;align-items:baseline;gap:10px}
+.work-title{font-size:21px;transition:color .2s}
+.work:hover .work-title,.link-row:hover .link-label{color:var(--accent)}
+.leader{flex:1;min-width:24px;border-bottom:2px dotted var(--line);transform:translateY(-5px)}
+.meta{font-family:var(--mono);font-size:13px;color:var(--muted);white-space:nowrap}
+.meta b{font-weight:400;color:var(--accent)}
+.arrow{font-family:var(--mono);color:var(--muted);transition:transform .2s,color .2s}
+.work:hover .arrow,.link-row:hover .arrow{transform:translate(2px,-2px);color:var(--accent)}
+.work-zh{margin:6px 0 0;font-size:15.5px;color:var(--ink-2)}
+.work-en{margin:3px 0 0;font-family:var(--mono);font-style:italic;font-size:12.5px;color:var(--muted)}
+.badge{font-family:var(--mono);font-size:10.5px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 7px;margin-left:8px;vertical-align:2px;letter-spacing:.04em}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{font-family:var(--mono);font-size:12px;color:var(--ink-2);border:1px dotted var(--muted);border-radius:999px;padding:3px 11px;text-decoration:none;transition:color .2s,border-color .2s}
+.chip:hover{color:var(--accent);border-color:var(--accent)}
+
+/* 关于 */
+.about p{max-width:36em;font-size:16.5px;line-height:1.95;margin:0 0 1em}
+
+/* 链接 */
+.link-row{display:flex;align-items:baseline;gap:10px;padding:13px 0;border-bottom:1px solid var(--line);text-decoration:none;font-size:16px}
+.link-row:first-of-type{border-top:1px solid var(--line)}
+.link-label{transition:color .2s}
+.link-value{font-family:var(--mono);font-size:13px;color:var(--muted)}
+
+/* 照片 */
+.photos{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.photos figure{margin:0;overflow:hidden;border-radius:3px;background:var(--paper-2)}
+.photos img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;transition:transform .7s}
+.photos figure:hover img{transform:scale(1.04)}
+.photos figcaption{font-family:var(--mono);font-style:italic;font-size:11.5px;color:var(--muted);padding:6px 2px 2px}
+@media (max-width:600px){.photos{grid-template-columns:repeat(2,1fr)}}
+
+/* 页脚 */
+.foot{text-align:center}
+.foot .wrap{padding-top:clamp(72px,12vh,130px)}
+.quote{display:flex;justify-content:center;align-items:center;gap:14px;font-size:18px;letter-spacing:.08em}
+.quote p{margin:0}
+.quote .blossom{width:22px;height:22px}
+.sign{font-family:var(--kai);font-style:italic;font-size:clamp(44px,8vw,74px);line-height:1.1;color:var(--accent);opacity:.9;transform:rotate(-5deg);margin:20px 0 8px;padding-left:.3em}
+.copy{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;color:var(--muted)}
+.sign.reveal.in{transform:rotate(-5deg)}
+.land{display:block;width:100%;height:clamp(120px,19vw,250px);margin-top:34px}
+
+/* 动效 */
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+.fade{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.fade:nth-child(2){animation-delay:.08s}.fade:nth-child(3){animation-delay:.16s}
+.fade:nth-child(4){animation-delay:.24s}.fade:nth-child(5){animation-delay:.32s}.fade:nth-child(6){animation-delay:.4s}
+.cloud{animation:drift 24s ease-in-out infinite alternate}
+.cloud.c2{animation-duration:31s;animation-direction:alternate-reverse}
+.halo{transform-box:fill-box;transform-origin:center;animation:spin 80s linear infinite}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes drift{from{transform:translateX(-12px)}to{transform:translateX(12px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* 太阳与月亮 */
+.moon,.stars{display:none}
+:root[data-theme="dark"] .sun,:root[data-theme="dark"] .halo{display:none}
+:root[data-theme="dark"] .moon,:root[data-theme="dark"] .stars{display:inline}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .sun,:root:not([data-theme="light"]) .halo{display:none}
+  :root:not([data-theme="light"]) .moon,:root:not([data-theme="light"]) .stars{display:inline}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  .fade,.cloud,.halo,.underline path{animation:none}
+  .underline path{stroke-dashoffset:0}
+}
+@media (max-width:600px){
+  .top{padding:12px 18px}
+  .top nav{gap:14px}
+  .label h2{font-size:21px}
+  .label .blossom{width:28px;height:28px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <pattern id="wave" width="26" height="10" patternUnits="userSpaceOnUse">
+    <path d="M0 5 Q6.5 0 13 5 T26 5" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round"/>
+  </pattern>
+</defs></svg>
+<div class="grain" aria-hidden="true"></div>
+<header class="top" id="top">
+  <a class="brand" href="#"><i></i><span id="brand"></span></a>
+  <nav id="nav" aria-label="页面导航"></nav>
+  <button class="theme" id="theme" type="button" aria-label="切换深色或浅色">☾</button>
+</header>
+
+<main class="wrap" id="app"></main>
+<footer class="foot" id="foot"></footer>
+<noscript><p class="wrap">这个页面需要开启 JavaScript 才能显示。</p></noscript>
+
+<script>
+/* ============================================================
+   下面是你的主页内容。只改这一块就行，其余不用动。
+   文字里可以用 & 表示「&」，< > 这些符号尽量别用。
+   ============================================================ */
+const SITE = {
+  name: "Jiajipeng",            // 主页上显示的名字
+  tagline: "12345",             // 一句话介绍自己
+  taglineEn: "",                // 英文介绍，可留空
+  now: "",                      // 「最近在做什么」，可留空，例如 "最近在折腾一个小游戏"
+
+  showExamples: true,           // 示例内容开关：改成 false 就不显示带「示例」标记的内容
+
+  about: [
+    { text: "这里写几句关于你自己的话：你在做什么、喜欢什么、想认识什么样的人。", example: true }
+  ],
+
+  // 作品：每条一行。url、stars、en 都可以留空或删掉。
+  works: [
+    { title: "作品一", zh: "一句话说明它是什么、解决了什么问题。", en: "One line about what it is.", url: "", stars: "", example: true },
+    { title: "作品二", zh: "可以是项目、教程、专栏、游戏 Mod，或者任何你做过的东西。", en: "A project, a mod, a series of notes — anything you made.", url: "", stars: "", example: true },
+    { title: "作品三", zh: "点一下可以跳到对应的页面。", en: "Click to open.", url: "https://example.com", stars: 128, example: true }
+  ],
+
+  more: [ "小标签一", "小标签二" ],   // 「还有」后面的小标签，可留空数组 []
+
+  // 联系方式与链接：label 是名称，value 是显示的文字，url 是点击后打开的地址
+  links: [
+    // { label: "GitHub", value: "@你的用户名", url: "https://github.com/你的用户名" },
+    // { label: "邮箱", value: "you@example.com", url: "mailto:you@example.com" }
+  ],
+
+  // 照片：src 填图片文件名（和本文件放一起），alt 填一句说明
+  photos: [
+    // { src: "photo-1.jpg", alt: "雾里的松" }
+  ],
+
+  quote: "123456"               // 页脚的一句话
+};
+/* ================= 内容到此为止 ================= */
+
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+const $ = id => document.getElementById(id);
+const isDark = () => {
+  const t = document.documentElement.dataset.theme;
+  return t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+};
+const fmtStars = n => typeof n === "number" ? (n >= 1000 ? (n / 1000).toFixed(n >= 10000 ? 1 : 1).replace(/\.0$/, "") + "k" : String(n)) : "";
+
+const blossom = (c = "var(--pink)") => `<svg class="blossom" viewBox="0 0 40 40" aria-hidden="true"><g transform="translate(20 20)">${
+  [0,72,144,216,288].map(a => `<path d="M0 -3C5 -8 5 -15 0 -19C-5 -15 -5 -8 0 -3Z" fill="${c}" transform="rotate(${a})"/>`).join("")
+}<circle r="2.4" fill="var(--gold)"/></g></svg>`;
+
+const label = (id, zh, en) => `<div class="label reveal" id="${id}"><h2>${zh}</h2><span class="en">${en}</span><svg class="wave" aria-hidden="true"><rect width="100%" height="10" fill="url(#wave)"/></svg>${blossom()}</div>`;
+
+/* 低多边形山脊：pts 是山脊线上的点，yBase 是山脚 */
+const ridge = (pts, yBase, fills) => {
+  let s = `<polygon points="${pts.map(p => p.join(",")).join(" ")} ${pts[pts.length - 1][0]},${yBase} ${pts[0][0]},${yBase}" fill="${fills[0]}"/>`;
+  for (let i = 0; i < pts.length - 1; i++) {
+    const [x1, y1] = pts[i], [x2, y2] = pts[i + 1];
+    const mx = (x1 + x2) / 2 + (i % 2 ? 20 : -20);
+    s += `<polygon points="${x1},${y1} ${x2},${y2} ${mx},${yBase}" fill="${fills[i % 2]}"/>`;
+  }
+  return s;
+};
+const pine = (x, y, h, c = "var(--pine)") => `<path d="M${x} ${y - h}L${x - h * .32} ${y}H${x + h * .32}Z" fill="${c}"/>`;
+
+const heroScene = () => `<svg class="scene fade" viewBox="0 0 1000 210" aria-hidden="true">
+  <g class="cloud" fill="none" stroke="var(--sky)" stroke-width="6" stroke-linecap="round"><path d="M120 62h64M164 50h32"/></g>
+  <g class="cloud c2" fill="none" stroke="var(--sky)" stroke-width="6" stroke-linecap="round"><path d="M716 44h82M760 32h36"/></g>
+  <g class="sun"><circle cx="520" cy="170" r="38" fill="var(--sun1)"/></g>
+  <circle class="halo" cx="520" cy="170" r="58" fill="none" stroke="var(--accent)" stroke-width="1.4" stroke-dasharray="2 9" stroke-linecap="round" opacity=".75"/>
+  <g class="moon"><circle cx="520" cy="88" r="20" fill="var(--sun1)"/><circle cx="529" cy="82" r="18" fill="var(--paper)"/></g>
+  <g class="stars" fill="var(--ink)"><path d="M300 56l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM700 86l1.5 4.5 4.5 1.5-4.5 1.5-1.5 4.5-1.5-4.5-4.5-1.5 4.5-1.5zM860 62l1.5 4.5 4.5 1.5-4.5 1.5-1.5 4.5-1.5-4.5-4.5-1.5 4.5-1.5z"/></g>
+  <path d="M398 106q6-7 12 0q6-7 12 0" fill="none" stroke="var(--ink-2)" stroke-width="1.4" stroke-linecap="round"/>
+  ${ridge([[0,170],[70,146],[130,156],[210,118],[290,150],[350,136],[440,170]], 170, ["var(--m1)","var(--m2)"])}
+  ${ridge([[600,170],[690,140],[750,152],[830,112],[910,146],[1000,130],[1000,170]], 170, ["var(--m1)","var(--m2)"])}
+  ${pine(884,170,34)}${pine(904,170,44)}${pine(926,170,28)}
+  <path d="M0 170H1000" stroke="var(--ink)" stroke-width="1.5"/>
+  <path d="M462 182h116M492 192h56M512 202h16" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M878 183h48M890 193h24" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round"/>
+</svg>`;
+
+const land = () => `<svg class="land" viewBox="0 0 1200 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <path d="M170 42h150M320 64h72M770 30h190M930 54h84" stroke="var(--sky)" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="420" cy="128" r="58" fill="var(--sun2)"/><circle cx="420" cy="128" r="41" fill="var(--sun1)"/>
+  ${ridge([[0,150],[90,128],[170,142],[260,112],[350,138],[430,122],[520,146],[610,120],[700,140],[790,116],[880,136],[970,120],[1060,142],[1130,126],[1200,140]], 220, ["var(--m1)","var(--m2)"])}
+  ${ridge([[0,185],[100,168],[200,180],[300,160],[400,178],[500,166],[600,184],[700,164],[800,180],[900,162],[1000,178],[1100,168],[1200,182]], 220, ["var(--m2)","var(--m3)"])}
+  ${ridge([[0,205],[120,192],[240,204],[360,188],[480,206],[600,194],[720,208],[840,190],[960,204],[1080,192],[1200,206]], 220, ["var(--hill1)","var(--hill2)"])}
+  <g><path d="M624 196h30v14h-30z" fill="var(--paper)"/><path d="M620 196l19-15 19 15z" fill="var(--pink)"/><path d="M635 201h7v6h-7z" fill="var(--gold)"/></g>
+  ${pine(872,196,30)}${pine(894,195,40)}${pine(918,194,26)}
+</svg>`;
+
+/* —— 渲染 —— */
+function render() {
+  const S = SITE;
+  const works = S.works.filter(w => S.showExamples || !w.example);
+  const about = S.about.filter(a => S.showExamples || !a.example);
+  const hasExample = works.some(w => w.example) || about.some(a => a.example);
+  const year = new Date().getFullYear();
+
+  document.title = S.name;
+  $("brand").textContent = S.name;
+
+  let html = `
+  <header class="hero">
+    <p class="kicker fade"><b>你好，我是</b>hello, I'm</p>
+    <h1 class="fade">${esc(S.name)}</h1>
+    <svg class="underline fade" viewBox="0 0 400 14" aria-hidden="true"><path d="M3 9C70 2 150 12 220 6S340 4 397 8" fill="none" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round"/></svg>
+    ${S.tagline ? `<p class="tagline fade">${esc(S.tagline)}</p>` : ""}
+    ${S.taglineEn ? `<p class="tagline-en fade">${esc(S.taglineEn)}</p>` : ""}
+    ${S.now ? `<p class="now fade"><i>◆</i><span>${esc(S.now)}</span></p>` : ""}
+    ${heroScene()}
+  </header>`;
+
+  const nav = [];
+
+  if (about.length) {
+    nav.push(["about", "关于"]);
+    html += `<section id="about">${label("about-h", "关于", "a little about me")}<div class="about reveal">${
+      about.map(a => `<p>${esc(a.text)}${a.example ? '<span class="badge">示例</span>' : ""}</p>`).join("")
+    }</div></section>`;
+  }
+
+  if (works.length) {
+    nav.push(["works", "作品"]);
+    html += `<section id="works">${label("works-h", "一些作品", "some of my work")}${
+      hasExample ? `<p class="hint reveal">带「示例」的内容只是占位，改文件顶部的 SITE 就能换成你自己的；把 showExamples 改成 false 可以全部关掉。</p>` : ""
+    }<div class="reveal">${
+      works.map(w => {
+        const inner = `<div class="row"><span class="work-title">${esc(w.title)}${w.example ? '<span class="badge">示例</span>' : ""}</span><span class="leader"></span>${
+          w.stars !== undefined && w.stars !== "" ? `<span class="meta"><b>★</b> ${esc(fmtStars(w.stars))}</span>` : ""
+        }${w.url ? '<span class="arrow">↗</span>' : ""}</div>${
+          w.zh ? `<p class="work-zh">${esc(w.zh)}</p>` : ""
+        }${w.en ? `<p class="work-en">${esc(w.en)}</p>` : ""}`;
+        return w.url ? `<a class="work" href="${esc(w.url)}"${/^https?:/.test(w.url) ? ' target="_blank" rel="noopener"' : ""}>${inner}</a>` : `<div class="work">${inner}</div>`;
+      }).join("")
+    }</div>${
+      S.more && S.more.length ? `<div class="chips reveal"><span class="chip" style="border-style:none;padding-left:0;color:var(--muted)">还有</span>${
+        S.more.map(m => m.url ? `<a class="chip" href="${esc(m.url)}" target="_blank" rel="noopener">${esc(m.label)}</a>` : `<span class="chip">${esc(m.label ?? m)}</span>`).join("")
+      }</div>` : ""
+    }</section>`;
+  }
+
+  if (S.links && S.links.length) {
+    nav.push(["links", "链接"]);
+    html += `<section id="links">${label("links-h", "在哪里找我", "elsewhere")}<div class="reveal">${
+      S.links.map(l => `<a class="link-row" href="${esc(l.url)}"${/^https?:/.test(l.url) ? ' target="_blank" rel="noopener"' : ""}><span class="link-label">${esc(l.label)}</span><span class="leader"></span><span class="link-value">${esc(l.value ?? "")}</span><span class="arrow">↗</span></a>`).join("")
+    }</div></section>`;
+  }
+
+  if (S.photos && S.photos.length) {
+    nav.push(["photos", "照片"]);
+    html += `<section id="photos">${label("photos-h", "定格下的时间", "time, held still")}<div class="photos reveal">${
+      S.photos.map(p => `<figure><img src="${esc(p.src)}" alt="${esc(p.alt ?? "")}" loading="lazy">${p.alt ? `<figcaption>${esc(p.alt)}</figcaption>` : ""}</figure>`).join("")
+    }</div></section>`;
+  }
+
+  $("app").innerHTML = html;
+  $("foot").innerHTML = `<div class="wrap">
+      <div class="quote reveal">${blossom("var(--accent)")}<p>${esc(S.quote)}</p>${blossom("var(--accent)")}</div>
+      <div class="sign reveal">${esc(S.name)}</div>
+      <div class="copy reveal">© ${year} ${esc(S.name)}</div>
+    </div>${land()}`;
+  $("nav").innerHTML = nav.map(([id, t]) => `<a href="#${id}">${t}</a>`).join("");
+}
+
+/* —— 深浅色切换 —— */
+function setTheme(t) {
+  if (t) document.documentElement.dataset.theme = t;
+  $("theme").textContent = isDark() ? "☀" : "☾";
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.content = isDark() ? "#0c0f24" : "#fbfaf6";
+}
+try { const saved = localStorage.getItem("theme"); if (saved) setTheme(saved); else setTheme(); } catch (e) { setTheme(); }
+$("theme").addEventListener("click", () => {
+  const next = isDark() ? "light" : "dark";
+  setTheme(next);
+  try { localStorage.setItem("theme", next); } catch (e) {}
+});
+
+/* —— 滚动渐显 —— */
+function watch() {
+  const els = [...document.querySelectorAll(".reveal")];
+  const check = () => {
+    const h = innerHeight;
+    els.forEach(e => { if (!e.classList.contains("in") && e.getBoundingClientRect().top < h - 24) e.classList.add("in"); });
+  };
+  addEventListener("scroll", check, { passive: true });
+  addEventListener("resize", check);
+  check();
+}
+addEventListener("scroll", () => $("top").classList.toggle("scrolled", scrollY > 8), { passive: true });
+
+render();
+watch();
+</script>
+</body>
+</html>
