@@ -350,8 +350,10 @@ a.cal-cell:hover{background:color-mix(in srgb,var(--accent) 8%,transparent)}
 
 /* 照片 */
 .photos{display:grid;grid-template-columns:repeat(3,1fr);gap:20px 16px}
+.photos.single{grid-template-columns:minmax(0,520px);gap:0}
 .ph{margin:0}
 .ph-img{overflow:hidden;aspect-ratio:4/3;background:var(--paper-2)}
+.ph.tall .ph-img{aspect-ratio:3/4}
 .ph img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
 .ph:hover img{transform:scale(1.06)}
 .ph figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:9px;font-family:var(--mono);font-size:12px;color:var(--muted);transition:color .3s}
@@ -360,7 +362,7 @@ a.cal-cell:hover{background:color-mix(in srgb,var(--accent) 8%,transparent)}
 .ph-loc svg{width:11px;height:11px;flex:none;fill:none;stroke:currentColor;stroke-width:1.3}
 .ph:hover figcaption{color:var(--accent)}
 @media (min-width:821px){.ph:nth-child(3n+2){margin-top:36px}}
-@media (max-width:600px){.photos{grid-template-columns:repeat(2,1fr);gap:16px 12px}}
+@media (max-width:600px){.photos{grid-template-columns:repeat(2,1fr);gap:16px 12px}.photos.single{grid-template-columns:1fr}}
 
 /* 页脚 */
 .foot{margin-top:clamp(80px,13vh,150px)}
@@ -484,9 +486,9 @@ const SITE = {
     // { label: "邮箱", value: "you@example.com", url: "mailto:you@example.com" }
   ],
 
-  // 照片：src 填图片文件名（和本文件放一起），alt 填一句说明，loc 填拍摄地点
+  // 照片：图片放到 assets/photos/（构建时复制到 img/photos/），alt 填一句说明，loc 填拍摄地点；竖图加 tall: true
   photos: [
-    // { src: "photo-1.jpg", alt: "雾里的松", loc: "黄山" }
+    { src: "img/photos/lake-sunset.webp", alt: "湖岸落日", loc: "", tall: true }
   ],
 
   quote: "123456",              // 页脚的一句话
@@ -670,8 +672,9 @@ function render() {
     </div>`, "日历");
 
   if (S.photos && S.photos.length) {
-    secs += section("photos", "定格下的时间", "time, held still", `<div class="photos">${
-      S.photos.map(p => `<figure class="ph rv"><div class="ph-img"><img src="${esc(p.src)}" alt="${esc(p.alt ?? "")}" loading="lazy"></div>${
+    const single = S.photos.length === 1;
+    secs += section("photos", "定格下的时间", "time, held still", `<div class="photos${single ? " single" : ""}">${
+      S.photos.map(p => `<figure class="ph rv${p.tall ? " tall" : ""}"><div class="ph-img"><img src="${esc(p.src)}" alt="${esc(p.alt ?? "")}" loading="lazy"></div>${
         p.alt || p.loc ? `<figcaption>${p.alt ? `<span class="ph-cap">${esc(p.alt)}</span>` : ""}${p.loc ? `<span class="ph-loc"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14.5s4.6-4 4.6-7.6a4.6 4.6 0 1 0-9.2 0C3.4 10.5 8 14.5 8 14.5z"/><circle cx="8" cy="6.8" r="1.6"/></svg>${esc(p.loc)}</span>` : ""}</figcaption>` : ""
       }</figure>`).join("")
     }</div>`, "照片");
