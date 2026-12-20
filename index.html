@@ -91,12 +91,13 @@ a{color:inherit}
 @media (max-width:600px){.wrap{width:calc(100% - 40px)}}
 
 /* 开场过场：四季四章 */
-.cover{position:fixed;inset:0;z-index:90;overflow:hidden;background:#080b22;color:#f6efe2;cursor:pointer;
+.cover{position:fixed;inset:0;z-index:90;overflow:hidden;background:#080b22;color:#f6efe2;cursor:pointer;touch-action:none;
   will-change:transform;transition:transform 1.25s cubic-bezier(.76,0,.24,1)}
 .cover.done{transform:translateY(-101%);pointer-events:none}
 .cover::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:#5a76ff;z-index:6}
 .cover-scenes{position:absolute;inset:0;perspective:1400px;overflow:hidden}
 .scene-ch{position:absolute;inset:-2%;z-index:1;clip-path:inset(0 0 0 100%);transition:clip-path 1.3s cubic-bezier(.76,0,.24,1);will-change:clip-path,transform}
+.scene-ch.back{clip-path:inset(0 100% 0 0)}
 .scene-ch.on{z-index:2;clip-path:inset(0 0 0 0)}
 .scene-ch.under{z-index:1}
 .scene-ch picture{position:absolute;inset:0;display:block}
@@ -131,19 +132,20 @@ a{color:inherit}
 .ch-phrase{font-family:var(--brush);font-weight:400;font-size:clamp(26px,3.2vw,38px);letter-spacing:.26em}
 .ch-en{margin-top:10px;font-family:var(--display);font-style:italic;font-size:16px;letter-spacing:.05em;color:rgba(246,239,226,.82)}
 .ticks{display:flex;gap:8px;align-items:center}
-.ticks i{position:relative;display:block;width:54px;height:2px;background:rgba(246,239,226,.28);overflow:hidden}
-.ticks i::after{content:"";position:absolute;inset:0;background:#f6efe2;transform-origin:left;transform:scaleX(0)}
-.ticks i.fill::after{transform:scaleX(1)}
-.ticks i.run::after{animation:tick var(--dur,2700ms) linear forwards}
+.tick{display:block;padding:12px 0;cursor:pointer}
+.tick i{position:relative;display:block;width:54px;height:2px;background:rgba(246,239,226,.28);overflow:hidden}
+.tick i::after{content:"";position:absolute;inset:0;background:#f6efe2;transform-origin:left;transform:scaleX(0)}
+.tick.fill i::after{transform:scaleX(1)}
+.tick.run i::after{animation:tick var(--dur,2700ms) linear forwards}
 .skip{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:1px solid rgba(246,239,226,.45);border-radius:999px;padding:7px 16px;cursor:pointer;transition:background-color .25s,color .25s}
 .skip:hover{background:#f6efe2;color:#0a0d28}
 .cover-hint{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);z-index:4;font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:rgba(246,239,226,.55);white-space:nowrap;transition:opacity .6s;pointer-events:none}
-.cover.acted .cover-hint{opacity:0}
+.cover.acted .cover-hint{opacity:.6}
 @media (max-width:700px){
   .cover-shade{background:linear-gradient(0deg,rgba(6,8,26,.86),rgba(6,8,26,.42) 42%,rgba(6,8,26,0) 74%)}
   .chapters{left:22px;bottom:96px}
   .ch-big{font-size:clamp(132px,40vw,200px)}
-  .ticks i{width:34px}
+  .tick i{width:34px}
   .cover-top span:first-child{display:none}
   .cover-hint{bottom:72px;font-size:10px}
 }
@@ -404,11 +406,11 @@ a.cal-cell:hover{background:color-mix(in srgb,var(--accent) 8%,transparent)}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .rv{opacity:1;transform:none;filter:none;transition:none}
-  .intro,.name .ch,.print-frame,.scene,.tw,.sh,.birds,.boat,.live i,.fx i,.fxh i,.ticks i::after,.cover-wait span,.aurora i,.print-frame>div::after,.stamp,.cue i::after,.cal-today .cal-d{animation:none}
+  .intro,.name .ch,.print-frame,.scene,.tw,.sh,.birds,.boat,.live i,.fx i,.fxh i,.tick i::after,.cover-wait span,.aurora i,.print-frame>div::after,.stamp,.cue i::after,.cal-today .cal-d{animation:none}
   .name .ch,.scene{transform:none}
   .print-frame,.leader{clip-path:none}
   .leader{transition:none}
-  .ticks i::after{transform:scaleX(1)}
+  .tick i::after{transform:scaleX(1)}
 }
 </style>
 </head>
@@ -420,8 +422,8 @@ a.cal-cell:hover{background:color-mix(in srgb,var(--accent) 8%,transparent)}
   <div class="cover-top"><span>№ 01 — 个人主页</span><span><b id="coverSeason"></b> · <b id="coverClock"></b></span></div>
   <div class="cover-wait" id="coverWait" aria-hidden="true"><span>把四季铺开</span></div>
   <div class="chapters" id="chapters" aria-hidden="true"></div>
-  <div class="cover-hint" id="coverHint">轻触任意处 · 开启环境音</div>
-  <div class="cover-bot"><div class="ticks" id="ticks" aria-hidden="true"><i></i><i></i><i></i><i></i></div><button class="skip" id="skip" type="button">跳过</button></div>
+  <div class="cover-hint" id="coverHint">轻触进入 · 左右滑动切换季节</div>
+  <div class="cover-bot"><div class="ticks" id="ticks" aria-label="季节章节"><span class="tick"><i></i></span><span class="tick"><i></i></span><span class="tick"><i></i></span><span class="tick"><i></i></span></div><button class="skip" id="skip" type="button">跳过</button></div>
 </div>
 <noscript><style>.cover{display:none}</style></noscript>
 <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -856,44 +858,74 @@ function startIntro() {
   $("coverScenes").innerHTML = order.map(s => `<div class="scene-ch" data-s="${s}"><picture><source media="(max-width: 820px)" srcset="img/m/${s}-${M.time}.webp"><img src="img/${s}-${M.time}.webp" alt="" draggable="false"></picture><div class="fx">${fx(s)}</div></div>`).join("");
   $("chapters").innerHTML = order.map(s => { const c = SEASON_INFO[s]; return `<div class="chapter"><span class="ch-no">${c.no}</span><div class="ch-big">${c.zh}</div><div class="ch-phrase">${c.phrase}</div><div class="ch-en">${c.line}</div></div>`; }).join("");
   $("ticks").style.setProperty("--dur", DUR + "ms");
-  const scenes = [...cover.querySelectorAll(".scene-ch")], chapters = [...cover.querySelectorAll(".chapter")], ticks = [...cover.querySelectorAll(".ticks i")];
-  let ci = -1, timer = 0, finished = false, prevEl = null, hideT = 0;
+  const scenes = [...cover.querySelectorAll(".scene-ch")], chapters = [...cover.querySelectorAll(".chapter")], ticks = [...cover.querySelectorAll(".tick")];
+  let ci = -1, timer = 0, finished = false, prevEl = null, manual = false;
+  const hideTimers = new Map();
 
-  function show(i) {
+  function show(i, dir) {
     ci = i;
-    const el = scenes[i];
-    if (prevEl && prevEl !== el) {
-      prevEl.classList.add("under");
-      clearTimeout(hideT);
-      const old = prevEl;
-      hideT = setTimeout(() => old.classList.remove("on", "under"), 1400);
+    const el = scenes[i], old = prevEl;
+    if (old && old !== el) {
+      old.classList.add("under");
+      clearTimeout(hideTimers.get(old));
+      hideTimers.set(old, setTimeout(() => { old.classList.remove("on", "under", "back"); hideTimers.delete(old); }, 1400));
     }
+    const pending = hideTimers.get(el);
+    if (pending) { clearTimeout(pending); hideTimers.delete(el); }
     prevEl = el;
+    el.classList.remove("under");
+    if (dir < 0) { el.classList.add("back"); void el.offsetWidth; } else el.classList.remove("back");
     el.classList.add("on");
     chapters.forEach((c, k) => c.classList.toggle("on", k === i));
     ticks.forEach((t, k) => { t.classList.toggle("fill", k < i); t.classList.remove("run"); if (k === i) { void t.offsetWidth; t.classList.add("run"); } });
   }
+  function goManual(delta) {
+    if (finished) return;
+    manual = true;
+    clearTimeout(timer);
+    const next = (ci + delta + order.length) % order.length;
+    if (next !== ci) show(next, delta);
+    $("skip").textContent = "进入主页";
+    $("coverHint").textContent = "← 左右滑动切换季节 →";
+  }
   function finish() {
     if (finished) return;
     finished = true;
-    clearTimeout(timer); clearTimeout(hideT);
+    clearTimeout(timer);
     ticks.forEach(t => { t.classList.remove("run"); t.classList.add("fill"); });
     document.documentElement.classList.add("open");
     cover.classList.add("done");
     setTimeout(() => { cover.remove(); fitName(); onScroll(); }, 1350);
   }
   function step() {
-    if (finished) return;
-    if (ci + 1 < order.length) { show(ci + 1); timer = setTimeout(step, DUR); }
-    else if (!q.has("hold")) setTimeout(finish, 900);
+    if (finished || manual) return;
+    if (ci + 1 < order.length) { show(ci + 1, 1); timer = setTimeout(step, DUR); }
+    else if (!q.has("hold")) timer = setTimeout(finish, 900);
   }
-  cover.addEventListener("click", finish);
-  cover.addEventListener("pointerdown", () => cover.classList.add("acted"), { passive: true });
+  $("skip").addEventListener("click", e => { e.stopPropagation(); finish(); });
+  ticks.forEach((t, i) => t.addEventListener("click", e => { e.stopPropagation(); manual = true; clearTimeout(timer); if (i !== ci) show(i, i > ci ? 1 : -1); $("skip").textContent = "进入主页"; $("coverHint").textContent = "← 左右滑动切换季节 →"; }));
+  let px = 0, py = 0, pt = 0, down = false;
+  cover.addEventListener("pointerdown", e => {
+    if (e.target.closest(".skip, .tick")) return;
+    down = true; px = e.clientX; py = e.clientY; pt = Date.now();
+    cover.classList.add("acted");
+  });
+  cover.addEventListener("pointerup", e => {
+    if (!down) return;
+    down = false;
+    if (e.target.closest(".skip, .tick")) return;
+    const dx = e.clientX - px, dy = e.clientY - py, dt = Date.now() - pt;
+    if (Math.abs(dx) > 44 && Math.abs(dx) > Math.abs(dy) * 1.2) { goManual(dx < 0 ? 1 : -1); return; }
+    if (Math.abs(dx) < 10 && Math.abs(dy) < 10 && dt < 500) finish();
+  });
+  cover.addEventListener("pointercancel", () => { down = false; });
   ["wheel", "touchmove"].forEach(ev => cover.addEventListener(ev, e => e.preventDefault(), { passive: false }));
   addEventListener("keydown", e => {
     if (finished) return;
-    if (e.key === "Escape" || e.key === "Enter" || e.key === " ") finish();
-    else if (e.key.startsWith("Arrow") || e.key === "PageDown" || e.key === "PageUp" || e.key === "Home" || e.key === "End") e.preventDefault();
+    if (e.key === "ArrowRight" || e.key === "PageDown") { goManual(1); e.preventDefault(); }
+    else if (e.key === "ArrowLeft" || e.key === "PageUp") { goManual(-1); e.preventDefault(); }
+    else if (e.key === "Escape" || e.key === "Enter" || e.key === " ") finish();
+    else if (e.key.startsWith("Arrow") || e.key === "Home" || e.key === "End") e.preventDefault();
   });
 
   /* 鼠标带来的轻微 3D 晃动：画面和文字反向偏移 */
