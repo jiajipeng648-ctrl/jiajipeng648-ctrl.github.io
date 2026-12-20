@@ -465,14 +465,12 @@ const SITE = {
     { text: "这里写几句关于你自己的话：你在做什么、喜欢什么、想认识什么样的人。", example: true }
   ],
 
-  // 作品：每条一行。url、stars、en 都可以留空或删掉。
+  // 作品栏：默认留空，主页就不显示这一块。以后想放作品，按下面格式加回来即可。
   works: [
-    { title: "作品一", zh: "一句话说明它是什么、解决了什么问题。", en: "One line about what it is.", url: "", stars: "", example: true },
-    { title: "作品二", zh: "可以是项目、教程、专栏、游戏 Mod，或者任何你做过的东西。", en: "A project, a mod, a series of notes — anything you made.", url: "", stars: "", example: true },
-    { title: "作品三", zh: "点一下可以跳到对应的页面。", en: "Click to open.", url: "https://example.com", stars: 128, example: true }
+    // { title: "作品一", zh: "一句话说明它是什么、解决了什么问题。", en: "One line about what it is.", url: "", stars: "", example: true }
   ],
 
-  more: [ "小标签一", "小标签二" ],   // 「还有」后面的小标签，可留空数组 []
+  more: [],   // 「还有」后面的小标签，可留空数组 []
 
   // 痕迹（日志）：date 写成 2026.12.20 这样，日历里那一天会标红点
   slog: [
@@ -589,10 +587,11 @@ function renderCalendar() {
 /* —— 渲染 —— */
 function render() {
   const S = SITE, M = moment();
-  const works = S.works.filter(w => S.showExamples || !w.example);
+  const works = (S.works || []).filter(w => S.showExamples || !w.example);
   const about = S.about.filter(a => S.showExamples || !a.example);
   const slog = (S.slog || []).filter(e => S.showExamples || !e.example);
   const hasExample = works.some(w => w.example) || about.some(a => a.example) || slog.some(e => e.example);
+  const firstAnchor = works.length ? "works" : about.length ? "about" : slog.length ? "slog" : "calendar";
   const year = new Date().getFullYear();
   const chars = Array.from(S.name);
   const stampSrc = `img/ui/stamp-${M.season}.webp`;
@@ -614,7 +613,7 @@ function render() {
         <div class="print-frame" id="printFrame"><div><img class="scene" src="${M.pic}" alt="${M.szh}${M.tzh}" draggable="false" decoding="async"></div></div>
         <figcaption class="intro d3"><span><b>Fig. 1</b>${esc(S.printCaption || (M.szh + " · " + M.tzh))}</span><span class="leader"></span><em>${M.sen}, ${M.ten}</em></figcaption>
       </figure>
-      <a class="cue" href="#works" aria-label="向下滚动"><span>向下</span><i></i></a>
+      <a class="cue" href="#${firstAnchor}" aria-label="向下滚动"><span>向下</span><i></i></a>
     </div>
   </header>`;
 
