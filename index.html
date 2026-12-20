@@ -78,6 +78,15 @@ body{background:radial-gradient(1200px 680px at 78% -14%,color-mix(in srgb,var(-
 :root[data-time="night"] body{background:radial-gradient(1200px 680px at 78% -14%,color-mix(in srgb,var(--glow) 8%,transparent),transparent 62%),var(--paper)}
 ::selection{background:var(--accent);color:#fff}
 a{color:inherit}
+#app,#foot{position:relative;z-index:1}
+.aurora{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.aurora i{position:absolute;border-radius:50%;will-change:transform}
+.aurora i:nth-child(1){width:74vmax;height:74vmax;left:-26vmax;top:-32vmax;background:radial-gradient(circle,color-mix(in srgb,var(--glow) 20%,transparent) 0,transparent 62%);animation:au1 46s ease-in-out infinite alternate}
+.aurora i:nth-child(2){width:64vmax;height:64vmax;right:-24vmax;top:10vh;background:radial-gradient(circle,color-mix(in srgb,var(--accent) 11%,transparent) 0,transparent 60%);animation:au2 58s ease-in-out infinite alternate}
+.aurora i:nth-child(3){width:68vmax;height:68vmax;left:16vw;bottom:-36vmax;background:radial-gradient(circle,color-mix(in srgb,var(--glow) 16%,transparent) 0,transparent 62%);animation:au3 66s ease-in-out infinite alternate}
+@keyframes au1{to{transform:translate(7vmax,5vmax) scale(1.1)}}
+@keyframes au2{to{transform:translate(-6vmax,6vmax) scale(1.14)}}
+@keyframes au3{to{transform:translate(6vmax,-5vmax) scale(1.08)}}
 .wrap{width:min(1040px,100% - 56px);margin-inline:auto}
 @media (max-width:600px){.wrap{width:calc(100% - 40px)}}
 
@@ -158,8 +167,8 @@ a{color:inherit}
 .top nav a .sm{display:none}
 .top nav a i{font-family:var(--display);font-style:italic;font-size:14px;color:var(--accent);margin-right:7px;letter-spacing:0}
 .top nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--accent);transform:scaleX(0);transform-origin:right;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
-.top nav a:hover{color:var(--ink)}
-.top nav a:hover::after{transform:scaleX(1);transform-origin:left}
+.top nav a:hover,.top nav a.on{color:var(--ink)}
+.top nav a:hover::after,.top nav a.on::after{transform:scaleX(1);transform-origin:left}
 .clock{font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
 .icon-btn{position:relative;flex:none;width:30px;height:30px;border:1px solid var(--line-2);border-radius:50%;background:none;color:var(--ink);cursor:pointer;transition:border-color .25s,color .25s}
 .icon-btn:hover{border-color:var(--accent);color:var(--accent)}
@@ -210,15 +219,21 @@ a{color:inherit}
 .print{margin:clamp(30px,6vh,60px) 0 0;perspective:1400px}
 .print-frame{border:1px solid var(--ink);padding:10px;background:var(--card);box-shadow:0 44px 80px -50px rgba(16,21,58,.6);
   clip-path:inset(0 0 100% 0);transform-style:preserve-3d;transition:transform .6s cubic-bezier(.2,.7,.2,1),box-shadow .6s;will-change:transform}
-.print-frame>div{overflow:hidden}
-.scene{display:block;width:100%;height:auto;aspect-ratio:1600/700;object-fit:cover;object-position:center 55%}
+.print-frame>div{position:relative;overflow:hidden}
+.print-frame>div::after{content:"";position:absolute;inset:-12% -45%;pointer-events:none;mix-blend-mode:soft-light;
+  background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.32) 50%,transparent 58%);transform:translateX(-85%);animation:sweep 11s ease-in-out 4s infinite}
+.scene{display:block;width:100%;height:auto;aspect-ratio:1600/700;object-fit:cover;object-position:center 55%;transform-origin:55% 50%}
 .js:not(.open) .print-frame{clip-path:inset(0 0 100% 0)}
 .js.open .print-frame{animation:unveil 1.5s cubic-bezier(.7,0,.2,1) .75s forwards}
 .js:not(.open) .scene{transform:scale(1.1)}
-.js.open .scene{animation:settle 2.6s cubic-bezier(.2,.7,.2,1) .75s both}
+.js.open .scene{animation:settle 2.6s cubic-bezier(.2,.7,.2,1) .75s both,kenburns 32s ease-in-out 4s infinite alternate}
 .print figcaption{display:flex;align-items:baseline;gap:14px;margin-top:13px;font-size:14px;color:var(--ink-2)}
 .print figcaption em{font-family:var(--display);font-style:italic;font-size:16px;color:var(--muted);white-space:nowrap}
 .print figcaption b{font-family:var(--display);font-style:italic;font-weight:500;font-size:17px;color:var(--accent);margin-right:8px}
+.cue{display:flex;flex-direction:column;align-items:center;gap:10px;width:max-content;margin:28px auto 0;color:var(--muted);text-decoration:none;font-family:var(--mono);font-size:11px;letter-spacing:.32em;transition:color .3s}
+.cue:hover{color:var(--accent)}
+.cue i{position:relative;display:block;width:1px;height:48px;background:var(--line-2);overflow:hidden}
+.cue i::after{content:"";position:absolute;left:-1px;top:-30%;width:3px;height:15px;border-radius:2px;background:var(--accent);animation:cue 2.3s cubic-bezier(.55,0,.45,1) infinite}
 .tw{animation:tw 4s ease-in-out infinite alternate}
 .sh{animation:sh 3.6s ease-in-out infinite alternate}
 .birds{animation:drift 22s ease-in-out infinite alternate}
@@ -235,7 +250,7 @@ a{color:inherit}
 .rail-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .rail .no{display:block;font-family:var(--display);font-style:italic;font-size:52px;line-height:1;color:var(--accent)}
 .stamp{flex:none;width:48px;height:48px;border-radius:50%;overflow:hidden;border:1px solid var(--line-2);background:var(--card);
-  transform:rotate(3deg);box-shadow:0 10px 22px -14px rgba(16,21,58,.5)}
+  transform:rotate(3deg);box-shadow:0 10px 22px -14px rgba(16,21,58,.5);animation:sway 9s ease-in-out infinite alternate}
 .stamp img{display:block;width:100%;height:100%;object-fit:cover}
 .rail h2{font-family:var(--brush);font-weight:400;font-size:28px;letter-spacing:.1em;margin-top:10px;white-space:nowrap}
 .rail .en{font-family:var(--display);font-style:italic;font-size:17px;color:var(--muted);margin-top:6px}
@@ -308,7 +323,7 @@ a{color:inherit}
   font-family:var(--mono);font-size:11px;transition:background-color .3s}
 a.cal-cell:hover{background:color-mix(in srgb,var(--accent) 8%,transparent)}
 .cal-d{display:inline-grid;place-items:center;font-family:var(--display);font-size:22px;line-height:1;color:var(--ink)}
-.cal-today .cal-d{width:31px;height:31px;margin:-4px 0 0 -5px;border-radius:50%;background:var(--accent);color:#fff;font-size:20px}
+.cal-today .cal-d{width:31px;height:31px;margin:-4px 0 0 -5px;border-radius:50%;background:var(--accent);color:#fff;font-size:20px;animation:ring 2.8s ease-out infinite}
 .cal-term{display:block;margin-top:7px;font-family:var(--serif);font-size:11px;letter-spacing:.06em;color:var(--seal);line-height:1.2}
 .cal-dot{position:absolute;right:10px;top:12px;width:6px;height:6px;border-radius:50%;background:var(--seal)}
 .cal-dim{opacity:.28}
@@ -368,6 +383,11 @@ a.cal-cell:hover{background:color-mix(in srgb,var(--accent) 8%,transparent)}
 .work.rv{transition-delay:calc(var(--i,0)*70ms)}
 
 @keyframes tick{to{transform:scaleX(1)}}
+@keyframes kenburns{from{transform:scale(1.01)}to{transform:scale(1.07) translateY(-1.4%)}}
+@keyframes sweep{0%{transform:translateX(-85%)}36%,100%{transform:translateX(85%)}}
+@keyframes sway{from{transform:rotate(3deg) translateY(0)}to{transform:rotate(-2deg) translateY(-2px)}}
+@keyframes cue{0%{top:-35%}55%,100%{top:112%}}
+@keyframes ring{70%{box-shadow:0 0 0 9px transparent}100%{box-shadow:0 0 0 0 transparent}}
 @keyframes fxFall{0%{transform:translate3d(0,-6vh,0) rotate(0deg);opacity:0}12%{opacity:.9}100%{transform:translate3d(var(--dx,40px),112vh,0) rotate(var(--rot,480deg));opacity:.7}}
 @keyframes fxFallSlow{0%{transform:translate3d(0,-6vh,0);opacity:0}12%{opacity:.9}100%{transform:translate3d(var(--dx,20px),112vh,0);opacity:.75}}
 @keyframes fxFire{0%{transform:translate3d(0,0,0) scale(.7);opacity:0}50%{opacity:1}100%{transform:translate3d(var(--dx,30px),var(--dy,-30px),0) scale(1.1);opacity:.15}}
@@ -384,7 +404,7 @@ a.cal-cell:hover{background:color-mix(in srgb,var(--accent) 8%,transparent)}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .rv{opacity:1;transform:none;filter:none;transition:none}
-  .intro,.name .ch,.print-frame,.scene,.tw,.sh,.birds,.boat,.live i,.fx i,.fxh i,.ticks i::after,.cover-wait span{animation:none}
+  .intro,.name .ch,.print-frame,.scene,.tw,.sh,.birds,.boat,.live i,.fx i,.fxh i,.ticks i::after,.cover-wait span,.aurora i,.print-frame>div::after,.stamp,.cue i::after,.cal-today .cal-d{animation:none}
   .name .ch,.scene{transform:none}
   .print-frame,.leader{clip-path:none}
   .leader{transition:none}
@@ -404,6 +424,7 @@ a.cal-cell:hover{background:color-mix(in srgb,var(--accent) 8%,transparent)}
   <div class="cover-bot"><div class="ticks" id="ticks" aria-hidden="true"><i></i><i></i><i></i><i></i></div><button class="skip" id="skip" type="button">跳过</button></div>
 </div>
 <noscript><style>.cover{display:none}</style></noscript>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
 <div class="fxh" id="fxh" aria-hidden="true"></div>
 <div class="grain" aria-hidden="true"></div>
 <div class="progress" id="progress" aria-hidden="true"></div>
@@ -483,6 +504,7 @@ const SEASON_INFO = {
 const TIME_INFO = { dawn: { zh: "晨", en: "dawn" }, day: { zh: "昼", en: "day" }, dusk: { zh: "暮", en: "dusk" }, night: { zh: "夜", en: "night" } };
 
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+let secEls = [], navLinks = [];
 const $ = id => document.getElementById(id);
 const isDark = () => {
   const t = document.documentElement.dataset.theme;
@@ -590,6 +612,7 @@ function render() {
         <div class="print-frame" id="printFrame"><div><img class="scene" src="${M.pic}" alt="${M.szh}${M.tzh}" draggable="false"></div></div>
         <figcaption class="intro d3"><span><b>Fig. 1</b>${esc(S.printCaption || (M.szh + " · " + M.tzh))}</span><span class="leader"></span><em>${M.sen}, ${M.ten}</em></figcaption>
       </figure>
+      <a class="cue" href="#works" aria-label="向下滚动"><span>向下</span><i></i></a>
     </div>
   </header>`;
 
@@ -661,6 +684,8 @@ function render() {
       <p class="copy rv">© ${year} ${esc(S.name)}</p>
     </div><img class="band" src="img/ui/band-${M.season}.webp" alt="" loading="lazy">`;
   $("nav").innerHTML = nav.map(([id, n, t, s]) => `<a href="#${id}"><i>${n}</i><span class="lg">${t}</span><span class="sm">${s}</span></a>`).join("");
+  secEls = [...document.querySelectorAll(".sec")];
+  navLinks = [...document.querySelectorAll("#nav a")];
 
   $("calPrev").addEventListener("click", () => { calM--; if (calM < 0) { calM = 11; calY--; } renderCalendar(); });
   $("calNext").addEventListener("click", () => { calM++; if (calM > 11) { calM = 0; calY++; } renderCalendar(); });
@@ -783,6 +808,9 @@ function onScroll() {
   document.querySelectorAll(".rv:not(.in)").forEach(e => {
     if (e.getBoundingClientRect().top < vh * .9) e.classList.add("in");
   });
+  let cur = "";
+  secEls.forEach(s => { if (s.getBoundingClientRect().top < vh * .34) cur = s.id; });
+  navLinks.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + cur));
 }
 
 /* —— 开场过场：四季四章 —— */
@@ -805,15 +833,15 @@ function fx(season) {
 function homeFx(season) {
   const r = rng({ spring: 103, summer: 109, autumn: 113, winter: 127 }[season]);
   const wide = innerWidth > 700;
-  const n = season === "winter" ? (wide ? 26 : 16) : season === "summer" ? (wide ? 18 : 11) : (wide ? 18 : 12);
+  const n = season === "winter" ? (wide ? 36 : 22) : season === "summer" ? (wide ? 22 : 13) : (wide ? 26 : 16);
   let s = "";
   for (let i = 0; i < n; i++) {
     const x = (r() * 100).toFixed(1) + "%";
     if (season === "summer") {
-      s += `<i class="fx-fire" style="--x:${x};top:${(26 + r() * 66).toFixed(0)}%;--sz:${(7 + r() * 9).toFixed(0)}px;--t:${(5 + r() * 6).toFixed(1)}s;--dl:-${(r() * 9).toFixed(1)}s;--dx:${(-70 + r() * 140).toFixed(0)}px;--dy:${(-60 + r() * 40).toFixed(0)}px"></i>`;
+      s += `<i class="fx-fire" style="--x:${x};top:${(22 + r() * 68).toFixed(0)}%;--sz:${(8 + r() * 10).toFixed(0)}px;--t:${(5 + r() * 6).toFixed(1)}s;--dl:-${(r() * 9).toFixed(1)}s;--dx:${(-70 + r() * 140).toFixed(0)}px;--dy:${(-60 + r() * 40).toFixed(0)}px"></i>`;
     } else {
       const cls = season === "spring" ? "fx-petal" : season === "autumn" ? "fx-leaf" : "fx-snow";
-      s += `<i class="${cls}" style="--x:${x};--sz:${(season === "winter" ? 3 + r() * 5 : 9 + r() * 9).toFixed(0)}px;--t:${(season === "winter" ? 16 + r() * 14 : 14 + r() * 12).toFixed(1)}s;--dl:-${(r() * 20).toFixed(1)}s;--dx:${(-80 + r() * 160).toFixed(0)}px;--rot:${(season === "winter" ? 0 : 280 + r() * 420).toFixed(0)}deg"></i>`;
+      s += `<i class="${cls}" style="--x:${x};--sz:${(season === "winter" ? 4 + r() * 6 : 10 + r() * 10).toFixed(0)}px;--t:${(season === "winter" ? 16 + r() * 14 : 14 + r() * 12).toFixed(1)}s;--dl:-${(r() * 20).toFixed(1)}s;--dx:${(-90 + r() * 180).toFixed(0)}px;--rot:${(season === "winter" ? 0 : 280 + r() * 420).toFixed(0)}deg"></i>`;
     }
   }
   return s;
