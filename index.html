@@ -114,9 +114,10 @@ a{color:inherit}
 .fxh{position:fixed;inset:0;z-index:35;overflow:hidden;pointer-events:none}
 .fxh i{position:absolute;left:var(--x);top:0;display:block;opacity:0;animation:fxFall var(--t) linear var(--dl) infinite}
 .fxh .fx-fire{top:auto}
-.cover-shade{position:absolute;inset:0;z-index:3;background:linear-gradient(90deg,rgba(6,8,26,.74),rgba(6,8,26,.42) 36%,rgba(6,8,26,.02) 70%),linear-gradient(0deg,rgba(6,8,26,.5),rgba(6,8,26,0) 36%)}
+.cover-shade{position:absolute;inset:0;z-index:3;background:linear-gradient(180deg,rgba(6,8,26,.68),rgba(6,8,26,0) 16%),linear-gradient(90deg,rgba(6,8,26,.74),rgba(6,8,26,.42) 36%,rgba(6,8,26,.02) 70%),linear-gradient(0deg,rgba(6,8,26,.5),rgba(6,8,26,0) 36%)}
 .cover-glow{position:absolute;inset:0;z-index:3;pointer-events:none;background:radial-gradient(720px circle at var(--mx,72%) var(--my,26%),rgba(255,242,214,.13),transparent 62%);transition:background .2s}
 .cover-top,.cover-bot{position:absolute;left:0;right:0;z-index:4;display:flex;justify-content:space-between;align-items:center;padding:0 clamp(20px,3.4vw,44px);
+.cover-top{text-shadow:0 1px 12px rgba(6,8,26,.9),0 0 3px rgba(6,8,26,.75)}
   font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;color:rgba(246,239,226,.78)}
 .cover-top{top:26px}
 .cover-bot{bottom:26px}
@@ -142,7 +143,7 @@ a{color:inherit}
 .cover-hint{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);z-index:4;font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:rgba(246,239,226,.55);white-space:nowrap;transition:opacity .6s;pointer-events:none}
 .cover.acted .cover-hint{opacity:.6}
 @media (max-width:700px){
-  .cover-shade{background:linear-gradient(0deg,rgba(6,8,26,.86),rgba(6,8,26,.42) 42%,rgba(6,8,26,0) 74%)}
+  .cover-shade{background:linear-gradient(180deg,rgba(6,8,26,.68),rgba(6,8,26,0) 16%),linear-gradient(0deg,rgba(6,8,26,.86),rgba(6,8,26,.42) 42%,rgba(6,8,26,0) 74%)}
   .chapters{left:22px;bottom:96px}
   .ch-big{font-size:clamp(132px,40vw,200px)}
   .tick i{width:34px}
@@ -514,9 +515,13 @@ const fmtStars = n => typeof n === "number" ? (n >= 1000 ? (n / 1000).toFixed(1)
 const rng = seed => () => (seed = (seed * 1664525 + 1013904223) >>> 0, seed / 4294967296);
 const pad2 = n => String(n).padStart(2, "0");
 const ext = u => /^https?:/.test(u) ? ' target="_blank" rel="noopener"' : "";
+/* 开屏与首屏插画用哪套图：ink = 水墨四季（不随时辰变）；改成 "time" 可恢复原来的四季×时辰 */
+const SCENE_STYLE = "ink";
+const scenePic = (s, t) => SCENE_STYLE === "ink" ? `img/ink/${s}.webp` : `img/${s}-${t}.webp`;
+const scenePicM = (s, t) => SCENE_STYLE === "ink" ? `img/ink/m/${s}.webp` : `img/m/${s}-${t}.webp`;
 const moment = () => {
   const r = document.documentElement, s = SEASONS.includes(r.dataset.season) ? r.dataset.season : "winter", t = TIMES.includes(r.dataset.time) ? r.dataset.time : "night";
-  return { season: s, time: t, szh: SEASON_INFO[s].zh, tzh: TIME_INFO[t].zh, sen: SEASON_INFO[s].en, ten: TIME_INFO[t].en, pic: `img/${s}-${t}.webp` };
+  return { season: s, time: t, szh: SEASON_INFO[s].zh, tzh: TIME_INFO[t].zh, sen: SEASON_INFO[s].en, ten: TIME_INFO[t].en, pic: scenePic(s, t) };
 };
 
 /* 低多边形山脊（页脚用）：pts 是山脊线上的点，yBase 是山脚 */
@@ -610,8 +615,8 @@ function render() {
         ${S.now ? `<p class="now intro d2"><i></i><span>${esc(S.now)}</span></p>` : ""}
       </div>
       <figure class="print">
-        <div class="print-frame" id="printFrame"><div><img class="scene" src="${M.pic}" alt="${M.szh}${M.tzh}" draggable="false" decoding="async"></div></div>
-        <figcaption class="intro d3"><span><b>Fig. 1</b>${esc(S.printCaption || (M.szh + " · " + M.tzh))}</span><span class="leader"></span><em>${M.sen}, ${M.ten}</em></figcaption>
+        <div class="print-frame" id="printFrame"><div><img class="scene" src="${M.pic}" alt="${SCENE_STYLE === "ink" ? M.szh : M.szh + M.tzh}" draggable="false" decoding="async"></div></div>
+        <figcaption class="intro d3"><span><b>Fig. 1</b>${esc(S.printCaption || (SCENE_STYLE === "ink" ? M.szh : M.szh + " · " + M.tzh))}</span><span class="leader"></span><em>${SCENE_STYLE === "ink" ? M.sen : M.sen + ", " + M.ten}</em></figcaption>
       </figure>
       <a class="cue" href="#${firstAnchor}" aria-label="向下滚动"><span>向下</span><i></i></a>
     </div>
@@ -854,7 +859,7 @@ function startIntro() {
   const order = [0, 1, 2, 3].map(k => SEASONS[(start + k) % 4]);
   const DUR = 2700;
   $("coverSeason").textContent = M.szh + " · " + M.tzh;
-  $("coverScenes").innerHTML = order.map(s => `<div class="scene-ch" data-s="${s}"><picture><source media="(max-width: 820px)" srcset="img/m/${s}-${M.time}.webp"><img src="img/${s}-${M.time}.webp" alt="" draggable="false" decoding="async"></picture><div class="fx">${fx(s)}</div></div>`).join("");
+  $("coverScenes").innerHTML = order.map(s => `<div class="scene-ch" data-s="${s}"><picture><source media="(max-width: 820px)" srcset="${scenePicM(s, M.time)}"><img src="${scenePic(s, M.time)}" alt="" draggable="false" decoding="async"></picture><div class="fx">${fx(s)}</div></div>`).join("");
   $("chapters").innerHTML = order.map(s => { const c = SEASON_INFO[s]; return `<div class="chapter"><span class="ch-no">${c.no}</span><div class="ch-big">${c.zh}</div><div class="ch-phrase">${c.phrase}</div><div class="ch-en">${c.line}</div></div>`; }).join("");
   $("ticks").style.setProperty("--dur", DUR + "ms");
   const scenes = [...cover.querySelectorAll(".scene-ch")], chapters = [...cover.querySelectorAll(".chapter")], ticks = [...cover.querySelectorAll(".tick")];
